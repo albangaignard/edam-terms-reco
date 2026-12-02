@@ -5,7 +5,6 @@ from pathlib import Path
 
 import yaml
 from langchain_groq import ChatGroq
-from langchain_ollama import ChatOllama
 from langchain_openai import ChatOpenAI
 
 
