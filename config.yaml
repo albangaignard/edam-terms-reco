@@ -1,4 +1,12 @@
-active_profile: groq-default
+# EDAM ontology (OWL, RDF/XML) to index and query, relative to this folder.
+# Changing it re-indexes the embeddings automatically on the next start.
+
+ontology: data/EDAM-bioimaging-1.0alpha-pre-pre-release.owl
+# ontology: data/EDAM_1.25.owl
+
+#active_profile: groq-default
+#active_profile: lmstudio-local
+active_profile: albert-default
 
 profiles:
   groq-default:
@@ -8,13 +16,13 @@ profiles:
 
   albert-default:
     provider: albert
-    model: mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    model: openai/gpt-oss-120b
     base_url: https://albert.api.etalab.gouv.fr/v1
     api_key_env: ALBERT_API_KEY
     temperature: 0
 
   lmstudio-local:
     provider: lmstudio
-    model: biomistral-7b-synthetic-ehr
+    model: qwen/qwen3.6-35b-a3b
     base_url: http://localhost:1234/v1
     temperature: 0
