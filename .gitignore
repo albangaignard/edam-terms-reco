@@ -22,3 +22,6 @@ docs
 
 # Secrets (API keys), see .env.example
 .env
+
+# Paper drafts (kept locally, not versioned)
+paper/
