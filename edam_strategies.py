@@ -6,6 +6,8 @@ from typing import Any, Awaitable, Callable
 
 import pandas as pd
 
+from edam_core import TERM_TYPES, LLMHandle, generate_terms, templateV1, templateV2
+
 
 RetrieveAllFn = Callable[[str], Awaitable[pd.DataFrame]]
 RetrieveClassesFn = Callable[..., Awaitable[pd.DataFrame]]
@@ -159,3 +161,54 @@ async def run_edam_mapping(
 
     raise ValueError(f"Unknown chat profile: {chat_profile}")
 
+
+
+STRATEGIES = ("v1", "v2", "v3", "v4")
+
+
+def compute_stats(merged: pd.DataFrame) -> dict | None:
+    """Mean similarity and mean number of child terms of the merged annotations."""
+    if merged.empty:
+        return None
+    return {
+        "mean_similarity": round(float(merged["Similarity"].mean()), 2),
+        "mean_child_terms": round(float(merged["child_terms"].mean()), 2),
+    }
+
+
+@dataclass
+class AnnotationOutcome:
+    strategy: str
+    result: StrategyResult
+    generated_terms: dict | None
+    llm: LLMHandle | None
+
+
+async def run_strategy(
+    strategy: str,
+    text: str,
+    index: Any,
+    llm: LLMHandle | None,
+    timeout: float,
+) -> AnnotationOutcome:
+    """Run strategy v1..v4 on `text`.
+
+    `index` provides async `retrieve_from_all_classes(text)` and
+    `retrieve_classes(text, term_type, k=5)`. v2-v4 need `llm`; LLM errors
+    (LLMTimeoutError, LLMOutputError, LLMProviderError) propagate.
+    """
+    if strategy == "v1":
+        result = await strategy_v1(text, index.retrieve_from_all_classes)
+        return AnnotationOutcome(strategy, result, generated_terms=None, llm=None)
+
+    if strategy not in STRATEGIES:
+        raise ValueError(f"Unknown strategy: {strategy}")
+
+    template = templateV1 if strategy == "v2" else templateV2
+    generated = await generate_terms(llm.runnable, template.format(input=text), timeout)
+
+    if strategy == "v4":
+        result = await strategy_v4(generated, index.retrieve_classes, TERM_TYPES)
+    else:
+        result = await strategy_v2_or_v3(generated, index.retrieve_classes, TERM_TYPES)
+    return AnnotationOutcome(strategy, result, generated_terms=generated, llm=llm)
