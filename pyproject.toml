@@ -13,10 +13,18 @@ dependencies = [
     "langchain",
     "langchain-core",
     "langchain-ollama>=1.0.1",
+    "langchain-openai",
+    "chainlit",
+    "pyyaml",
+    "fastapi",
+    "uvicorn",
+    "python-dotenv",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=9.0.3",
     "pytest-asyncio>=1.4.0",
+    "httpx",
+    "ipykernel>=7.4.0",
 ]
