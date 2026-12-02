@@ -137,32 +137,6 @@ async def strategy_v4(
     )
 
 
-async def run_edam_mapping(
-    chat_profile: str,
-    user_text: str,
-    generated_terms: dict[str, Any],
-    retrieve_all: RetrieveAllFn,
-    retrieve_classes: RetrieveClassesFn,
-    term_types: dict[str, Any],
-) -> StrategyResult:
-    """Dispatch EDAM mapping to the strategy matching the active chat profile."""
-
-    if chat_profile == "EDAM retriever V1":
-        return await strategy_v1(user_text, retrieve_all)
-
-    if chat_profile in (
-        "EDAM generator and retriever V2",
-        "EDAM generator and retriever V3",
-    ):
-        return await strategy_v2_or_v3(generated_terms, retrieve_classes, term_types)
-
-    if chat_profile == "EDAM generator and retriever V4":
-        return await strategy_v4(generated_terms, retrieve_classes, term_types)
-
-    raise ValueError(f"Unknown chat profile: {chat_profile}")
-
-
-
 STRATEGIES = ("v1", "v2", "v3", "v4")
 
 
