@@ -8,6 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+uv.lock
+
+
 *.index
 *.csv
 .chainlit
@@ -16,3 +19,9 @@ wheels/
 .vscode
 chroma_data
 docs
+
+# Secrets (API keys), see .env.example
+.env
+
+# Paper drafts (kept locally, not versioned)
+paper/

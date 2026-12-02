@@ -1,1 +1,1 @@
-python -m pytest tests/ -v
+uv run pytest 
