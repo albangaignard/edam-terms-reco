@@ -1,8 +1,9 @@
 # EDAM ontology (OWL, RDF/XML) to index and query, relative to this folder.
 # Changing it re-indexes the embeddings automatically on the next start.
 
-ontology: data/EDAM-bioimaging-1.0alpha-pre-pre-release.owl
-# ontology: data/EDAM_1.25.owl
+
+ontology: data/EDAM_1.25.owl
+#ontology: data/EDAM-bioimaging-1.0alpha-pre-pre-release.owl
 
 #active_profile: groq-default
 #active_profile: lmstudio-local
