@@ -81,7 +81,11 @@ curl -X POST localhost:8080/strategies/v4 -H 'content-type: application/json' \
      -d '{"text": "Multiple sequence alignment of protein sequences"}'
 ```
 
-
+## Tests
+```bash
+./run_tests.sh                                   # = uv run pytest
+uv run pytest tests/test_api.py -v               # one file, verbose
+```
 
 ## License
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
